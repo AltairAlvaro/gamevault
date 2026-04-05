@@ -6,231 +6,256 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import { useGame } from "@/contexts/GameContext";
-import { Search, Receipt, X, Globe, User, LogOut, Settings, ShoppingBag, ChevronDown } from "lucide-react";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { Search, X, Menu, User, LogOut, Receipt } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { motion, AnimatePresence } from "framer-motion";
+
+const NAV_LINKS = [
+  { href: "/?cat=top-up", label: "Top Up Games" },
+  { href: "/?cat=pulsa", label: "Pulsa & Dana" },
+  { href: "/?cat=voucher", label: "Voucher" },
+];
 
 export default function Navbar() {
   const router = useRouter();
   const { user, logout } = useAuth();
-  const { language, setLanguage, t } = useLanguage();
   const { games } = useGame();
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [isLanguageDropdownOpen, setIsLanguageDropdownOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-  const [isSearchDropdownOpen, setIsSearchDropdownOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const languageDropdownRef = useRef<HTMLDivElement>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
+  const userMenuRef = useRef<HTMLDivElement>(null);
 
-  // Filter games based on search term
   const filteredGames = searchTerm.trim()
-    ? games.filter((game) =>
-        game.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        game.publisher.toLowerCase().includes(searchTerm.toLowerCase())
-      ).slice(0, 5) // Limit to 5 results
+    ? games.filter((g) =>
+        g.name.toLowerCase().includes(searchTerm.toLowerCase())
+      ).slice(0, 6)
     : [];
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsDropdownOpen(false);
+    const handler = (e: MouseEvent) => {
+      if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
+        setSearchOpen(false);
+        setSearchTerm("");
       }
-      if (languageDropdownRef.current && !languageDropdownRef.current.contains(event.target as Node)) {
-        setIsLanguageDropdownOpen(false);
-      }
-      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
-        setIsSearchDropdownOpen(false);
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
+        setUserMenuOpen(false);
       }
     };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
   }, []);
 
-  const handleSearchChange = (value: string) => {
-    setSearchTerm(value);
-    setIsSearchDropdownOpen(value.trim().length > 0);
-  };
-
-  const handleClearSearch = () => {
-    setSearchTerm("");
-    setIsSearchDropdownOpen(false);
-  };
-
-  const handleGameClick = (gameId: string) => {
-    setSearchTerm("");
-    setIsSearchDropdownOpen(false);
-    router.push(`/game/${gameId}`);
-  };
-
-  const handleLanguageChange = (lang: "id" | "en") => {
-    setLanguage(lang);
-    setIsLanguageDropdownOpen(false);
-  };
-
   return (
-    <nav className="bg-gray-900 shadow-lg sticky top-0 z-50">
+    <header className="sticky top-0 z-50 w-full border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Bar */}
-        <div className="flex justify-between items-center h-16 border-b border-gray-800">
+        <div className="flex h-16 items-center justify-between gap-4">
+
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3">
-            <Image src="/Logo_GameVault-removebg-preview (1).png" alt="Game Vault Logo" width={40} height={40} className="object-contain" />
-            <span className="text-white text-xl font-bold">Game Vault</span>
+          <Link href="/" className="flex items-center gap-2 shrink-0">
+            <Image
+              src="/logo zeno.jpeg"
+              alt="zenostore.id"
+              width={32}
+              height={32}
+              className="rounded-md"
+            />
+            <span className="font-bold text-zinc-50 text-lg tracking-tight hidden sm:block">
+              zenostore<span className="text-blue-500">.id</span>
+            </span>
           </Link>
 
-          {/* Search Bar */}
-          <div className="flex-1 max-w-2xl mx-8">
-            <div className="relative" ref={searchRef}>
-              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 z-10" size={20} />
-              <input
-                type="text"
-                placeholder={t("searchPlaceholder")}
-                value={searchTerm}
-                onChange={(e) => handleSearchChange(e.target.value)}
-                className="w-full pl-12 pr-10 py-2.5 bg-gray-800 text-white rounded-lg border border-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-transparent placeholder-gray-400"
-              />
-              {searchTerm && (
-                <button
-                  onClick={handleClearSearch}
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white transition-colors z-10"
-                >
-                  <X size={20} />
-                </button>
-              )}
-
-              {/* Search Results Dropdown */}
-              {isSearchDropdownOpen && filteredGames.length > 0 && (
-                <div className="absolute top-full left-0 right-0 mt-2 bg-gray-800 rounded-lg shadow-xl border border-gray-700 overflow-hidden z-50">
-                  {filteredGames.map((game) => (
-                    <button
-                      key={game.id}
-                      onClick={() => handleGameClick(game.id)}
-                      className="w-full flex items-center gap-3 p-3 hover:bg-gray-700 transition-colors text-left"
-                    >
-                      <div className="relative w-16 h-16 flex-shrink-0 rounded-lg overflow-hidden bg-gray-900">
-                        <Image
-                          src={game.image}
-                          alt={game.name}
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="flex-1">
-                        <p className="text-white font-medium">
-                          {game.name.split(new RegExp(`(${searchTerm})`, 'gi')).map((part, i) =>
-                            part.toLowerCase() === searchTerm.toLowerCase() ? (
-                              <span key={i} className="font-bold">{part}</span>
-                            ) : (
-                              <span key={i}>{part}</span>
-                            )
-                          )}
-                        </p>
-                        <p className="text-gray-400 text-sm">{game.publisher}</p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {/* No Results Message */}
-              {isSearchDropdownOpen && searchTerm.trim() && filteredGames.length === 0 && (
-                <div className="absolute top-full left-0 right-0 mt-2 bg-gray-800 rounded-lg shadow-xl border border-gray-700 p-4 z-50">
-                  <p className="text-gray-400 text-center">{t("noGamesFound")}</p>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Right Side - Language & Auth */}
-          <div className="flex items-center gap-4">
-            {/* Language Switcher Dropdown */}
-            <div className="relative" ref={languageDropdownRef}>
-              <button
-                onClick={() => setIsLanguageDropdownOpen(!isLanguageDropdownOpen)}
-                className="flex items-center gap-2 text-white hover:text-purple-400 transition-colors px-3 py-2 rounded-lg hover:bg-gray-800"
+          {/* Desktop Nav Links */}
+          <nav className="hidden md:flex items-center gap-1">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="px-3 py-2 rounded-lg text-sm text-zinc-400 hover:text-zinc-50 hover:bg-zinc-800 transition-colors"
               >
-                <Globe size={18} />
-                <span className="text-sm font-medium">
-                  {language === "id" ? "ID / IDR" : "EN / USD"}
-                </span>
-                <ChevronDown size={16} className={`transition-transform ${isLanguageDropdownOpen ? "rotate-180" : ""}`} />
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* Right: Search + Auth */}
+          <div className="flex items-center gap-2">
+            {/* Search */}
+            <div ref={searchRef} className="relative">
+              <button
+                onClick={() => setSearchOpen((v) => !v)}
+                className="p-2 rounded-lg text-zinc-400 hover:text-zinc-50 hover:bg-zinc-800 transition-colors"
+                aria-label="Cari game"
+              >
+                <Search size={18} />
               </button>
 
-              {isLanguageDropdownOpen && (
-                <div className="absolute left-0 mt-2 w-48 bg-gray-800 rounded-lg shadow-xl py-2 z-50 border border-gray-700">
-                  <button
-                    onClick={() => handleLanguageChange("id")}
-                    className={`w-full flex items-center gap-2 px-4 py-2 text-left transition-colors ${language === "id" ? "bg-purple-600 text-white" : "text-gray-300 hover:bg-gray-700"}`}
+              <AnimatePresence>
+                {searchOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -8, scale: 0.95 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -8, scale: 0.95 }}
+                    transition={{ duration: 0.15 }}
+                    className="absolute right-0 top-12 w-72 rounded-xl border border-zinc-800 bg-zinc-900 shadow-xl shadow-black/40 overflow-hidden"
                   >
-                    <span>Indonesia (ID)</span>
-                  </button>
-                  <button
-                    onClick={() => handleLanguageChange("en")}
-                    className={`w-full flex items-center gap-2 px-4 py-2 text-left transition-colors ${language === "en" ? "bg-purple-600 text-white" : "text-gray-300 hover:bg-gray-700"}`}
-                  >
-                    <span>English (EN)</span>
-                  </button>
-                </div>
-              )}
+                    <div className="flex items-center gap-2 p-3 border-b border-zinc-800">
+                      <Search size={16} className="text-zinc-500 shrink-0" />
+                      <input
+                        autoFocus
+                        type="text"
+                        placeholder="Cari game..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        className="flex-1 bg-transparent text-sm text-zinc-50 placeholder:text-zinc-500 outline-none"
+                      />
+                      {searchTerm && (
+                        <button onClick={() => setSearchTerm("")}>
+                          <X size={14} className="text-zinc-500 hover:text-zinc-300" />
+                        </button>
+                      )}
+                    </div>
+                    {filteredGames.length > 0 && (
+                      <ul className="py-1 max-h-64 overflow-y-auto">
+                        {filteredGames.map((game) => (
+                          <li key={game.id}>
+                            <button
+                              onClick={() => {
+                                router.push(`/game/${game.id}`);
+                                setSearchOpen(false);
+                                setSearchTerm("");
+                              }}
+                              className="w-full flex items-center gap-3 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800 transition-colors text-left"
+                            >
+                              <Image
+                                src={game.image}
+                                alt={game.name}
+                                width={32}
+                                height={32}
+                                className="rounded object-cover"
+                              />
+                              <div>
+                                <p className="font-medium text-zinc-50">{game.name}</p>
+                                <p className="text-xs text-zinc-500">{game.publisher}</p>
+                              </div>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {searchTerm && filteredGames.length === 0 && (
+                      <p className="p-3 text-sm text-zinc-500">Game tidak ditemukan</p>
+                    )}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
+            {/* Auth */}
             {user ? (
-              <div className="relative" ref={dropdownRef}>
-                <button onClick={() => setIsDropdownOpen(!isDropdownOpen)} className="flex items-center gap-2 text-white hover:text-purple-400 transition-colors px-3 py-2 rounded-lg hover:bg-gray-800">
-                  <User size={20} />
-                  <span className="hidden sm:inline text-sm">{user.name}</span>
-                </button>
-
-                {isDropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-48 bg-gray-800 rounded-lg shadow-xl py-2 z-50 border border-gray-700">
-                    <Link href="/profile" onClick={() => setIsDropdownOpen(false)} className="flex items-center gap-2 px-4 py-2 text-gray-300 hover:bg-gray-700 transition-colors">
-                      <Settings size={18} />
-                      {t("myProfile")}
-                    </Link>
-                    <Link href="/orders" onClick={() => setIsDropdownOpen(false)} className="flex items-center gap-2 px-4 py-2 text-gray-300 hover:bg-gray-700 transition-colors">
-                      <ShoppingBag size={18} />
-                      {t("myOrders")}
-                    </Link>
-                    <hr className="my-2 border-gray-700" />
-                    <button
-                      onClick={() => {
-                        setIsDropdownOpen(false);
-                        logout();
-                      }}
-                      className="flex items-center gap-2 px-4 py-2 text-red-400 hover:bg-gray-700 transition-colors w-full"
-                    >
-                      <LogOut size={18} />
-                      {t("logout")}
-                    </button>
+              <div ref={userMenuRef} className="relative">
+                <button
+                  onClick={() => setUserMenuOpen((v) => !v)}
+                  className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-zinc-300 hover:bg-zinc-800 transition-colors"
+                >
+                  <div className="h-7 w-7 rounded-full bg-blue-500 flex items-center justify-center text-xs font-bold text-white">
+                    {user.name?.charAt(0).toUpperCase() ?? "U"}
                   </div>
-                )}
+                  <span className="hidden sm:block max-w-24 truncate">{user.name}</span>
+                </button>
+                <AnimatePresence>
+                  {userMenuOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute right-0 top-11 w-44 rounded-xl border border-zinc-800 bg-zinc-900 shadow-xl shadow-black/40 py-1 overflow-hidden"
+                    >
+                      <Link
+                        href="/orders"
+                        onClick={() => setUserMenuOpen(false)}
+                        className="flex items-center gap-2 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800 transition-colors"
+                      >
+                        <Receipt size={15} /> Pesanan Saya
+                      </Link>
+                      <Link
+                        href="/profile"
+                        onClick={() => setUserMenuOpen(false)}
+                        className="flex items-center gap-2 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800 transition-colors"
+                      >
+                        <User size={15} /> Profil
+                      </Link>
+                      <hr className="border-zinc-800 my-1" />
+                      <button
+                        onClick={() => { logout(); setUserMenuOpen(false); }}
+                        className="w-full flex items-center gap-2 px-3 py-2 text-sm text-rose-400 hover:bg-zinc-800 transition-colors"
+                      >
+                        <LogOut size={15} /> Keluar
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             ) : (
-              <div className="flex items-center gap-2">
-                <Link href="/auth" className="text-white hover:text-purple-400 transition-colors px-4 py-2 text-sm font-medium">
-                  {t("login")}
-                </Link>
-                <Link href="/auth" className="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-purple-700 transition-colors">
-                  {t("register")}
-                </Link>
+              <div className="hidden sm:flex items-center gap-2">
+                <Button variant="ghost" size="sm" onClick={() => router.push("/auth")}>
+                  Masuk
+                </Button>
+                <Button variant="primary" size="sm" onClick={() => router.push("/auth")}>
+                  Daftar
+                </Button>
               </div>
             )}
+
+            {/* Mobile hamburger */}
+            <button
+              onClick={() => setMobileOpen((v) => !v)}
+              className="md:hidden p-2 rounded-lg text-zinc-400 hover:text-zinc-50 hover:bg-zinc-800 transition-colors"
+              aria-label="Menu"
+            >
+              {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
           </div>
         </div>
-
-        {/* Bottom Menu */}
-        <div className="flex items-center gap-6 h-12">
-          <Link href="/" className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors text-sm font-medium">
-            <ShoppingBag size={18} />
-            {t("topup")}
-          </Link>
-          <Link href="/orders" className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors text-sm font-medium">
-            <Receipt size={18} />
-            {t("checkTransaction")}
-          </Link>
-        </div>
       </div>
-    </nav>
+
+      {/* Mobile menu */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="md:hidden border-t border-zinc-800 bg-zinc-950 overflow-hidden"
+          >
+            <nav className="px-4 py-3 flex flex-col gap-1">
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="px-3 py-2.5 rounded-lg text-sm text-zinc-300 hover:bg-zinc-800 transition-colors"
+                >
+                  {link.label}
+                </Link>
+              ))}
+              {!user && (
+                <div className="flex gap-2 pt-2">
+                  <Button variant="ghost" size="sm" className="flex-1" onClick={() => { router.push("/auth"); setMobileOpen(false); }}>
+                    Masuk
+                  </Button>
+                  <Button variant="primary" size="sm" className="flex-1" onClick={() => { router.push("/auth"); setMobileOpen(false); }}>
+                    Daftar
+                  </Button>
+                </div>
+              )}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }
