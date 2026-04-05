@@ -41,7 +41,14 @@ export function HomepageClient({ games }: HomepageClientProps) {
   const [activeCategory, setActiveCategory] = useState("Semua");
   const [showAll, setShowAll] = useState(false);
 
-  const visibleGames = showAll ? games : games.slice(0, 12);
+  const categoryFilteredGames =
+    activeCategory === "Semua" || activeCategory === "Top Up Games"
+      ? games
+      : games.filter((g) => g.category === activeCategory);
+
+  const visibleGames = showAll
+    ? categoryFilteredGames
+    : categoryFilteredGames.slice(0, 12);
 
   return (
     <>
@@ -205,11 +212,18 @@ export function HomepageClient({ games }: HomepageClientProps) {
           ))}
         </motion.div>
 
+        {/* Empty state */}
+        {categoryFilteredGames.length === 0 && (
+          <div className="text-center py-16">
+            <p className="text-zinc-500 text-sm">Belum ada produk di kategori ini</p>
+          </div>
+        )}
+
         {/* Show more */}
-        {!showAll && games.length > 12 && (
+        {!showAll && categoryFilteredGames.length > 12 && (
           <div className="flex justify-center mt-8">
             <Button variant="outline" onClick={() => setShowAll(true)}>
-              Tampilkan {games.length - 12} Game Lainnya
+              Tampilkan {categoryFilteredGames.length - 12} Game Lainnya
             </Button>
           </div>
         )}

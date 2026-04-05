@@ -619,6 +619,7 @@ export const games: Game[] = [
     detailImage: "/HONOR OF KINGS 2.jpeg",
     description: "MOBA populer di Asia",
     publisher: "Tencent",
+    requiresServerId: true,
   },
 
   // IDENTITY V

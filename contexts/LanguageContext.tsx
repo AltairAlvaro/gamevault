@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { createContext, useContext, useState, ReactNode } from "react";
 
 type Language = "id" | "en";
 
@@ -107,10 +107,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const savedLanguage = localStorage.getItem("language") as Language;
     return savedLanguage || "id";
   });
-
-  useEffect(() => {
-    // Hydration complete
-  }, []);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);

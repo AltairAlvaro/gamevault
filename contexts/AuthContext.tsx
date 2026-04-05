@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useState, ReactNode } from 'react';
 import { User, AuthContextType } from '@/types';
 import toast from 'react-hot-toast';
 
@@ -14,10 +14,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const storedUser = localStorage.getItem('user');
     return storedUser ? JSON.parse(storedUser) : null;
   });
-
-  useEffect(() => {
-    // Hydration complete
-  }, []);
 
   const register = async (email: string, password: string, name: string): Promise<boolean> => {
     try {

@@ -74,6 +74,7 @@ function CheckoutContent() {
   };
 
   const copyOrderId = () => {
+    if (!navigator.clipboard) return;
     navigator.clipboard.writeText(orderId).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);

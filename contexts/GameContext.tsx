@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { createContext, useContext, useState, ReactNode } from "react";
 import { Order, GameContextType } from "@/types";
 import { games, featuredGames } from "@/lib/games";
 import { gameItems } from "@/lib/gameItems";
@@ -16,10 +16,6 @@ export function GameProvider({ children }: { children: ReactNode }) {
     const storedOrders = localStorage.getItem("orders");
     return storedOrders ? JSON.parse(storedOrders) : [];
   });
-
-  useEffect(() => {
-    // Hydration complete
-  }, []);
 
   const getGameById = (id: string) => {
     return games.find((game) => game.id === id);
