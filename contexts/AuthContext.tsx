@@ -7,15 +7,16 @@ import toast from 'react-hot-toast';
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [user, setUser] = useState<User | null>(() => {
+    if (typeof window === 'undefined') {
+      return null;
+    }
+    const storedUser = localStorage.getItem('user');
+    return storedUser ? JSON.parse(storedUser) : null;
+  });
 
   useEffect(() => {
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    }
-    setIsLoading(false);
+    // Hydration complete
   }, []);
 
   const register = async (email: string, password: string, name: string): Promise<boolean> => {
@@ -38,13 +39,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       users.push(newUser);
       localStorage.setItem('users', JSON.stringify(users));
 
-      const { password: _, ...userWithoutPassword } = newUser;
+      const { password: _pwd, ...userWithoutPassword } = newUser;
       setUser(userWithoutPassword);
       localStorage.setItem('user', JSON.stringify(userWithoutPassword));
 
       toast.success('Registrasi berhasil!');
       return true;
-    } catch (error) {
+    } catch {
       toast.error('Terjadi kesalahan saat registrasi');
       return false;
     }
@@ -62,13 +63,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return false;
       }
 
-      const { password: _, ...userWithoutPassword } = foundUser;
+      const { password: _pwd, ...userWithoutPassword } = foundUser;
       setUser(userWithoutPassword);
       localStorage.setItem('user', JSON.stringify(userWithoutPassword));
 
       toast.success('Login berhasil!');
       return true;
-    } catch (error) {
+    } catch {
       toast.error('Terjadi kesalahan saat login');
       return false;
     }
@@ -81,7 +82,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, register, logout, isLoading }}>
+    <AuthContext.Provider value={{ user, login, register, logout, isLoading: false }}>
       {children}
     </AuthContext.Provider>
   );

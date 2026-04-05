@@ -9,13 +9,16 @@ import toast from "react-hot-toast";
 const GameContext = createContext<GameContextType | undefined>(undefined);
 
 export function GameProvider({ children }: { children: ReactNode }) {
-  const [orders, setOrders] = useState<Order[]>([]);
+  const [orders, setOrders] = useState<Order[]>(() => {
+    if (typeof window === 'undefined') {
+      return [];
+    }
+    const storedOrders = localStorage.getItem("orders");
+    return storedOrders ? JSON.parse(storedOrders) : [];
+  });
 
   useEffect(() => {
-    const storedOrders = localStorage.getItem("orders");
-    if (storedOrders) {
-      setOrders(JSON.parse(storedOrders));
-    }
+    // Hydration complete
   }, []);
 
   const getGameById = (id: string) => {
@@ -27,11 +30,14 @@ export function GameProvider({ children }: { children: ReactNode }) {
   };
 
   const createOrder = (orderData: Omit<Order, "id" | "createdAt" | "updatedAt">) => {
+    const generateId = () => Date.now().toString();
+    const generateTimestamp = () => new Date().toISOString();
+
     const newOrder: Order = {
       ...orderData,
-      id: Date.now().toString(),
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
+      id: generateId(),
+      createdAt: generateTimestamp(),
+      updatedAt: generateTimestamp(),
     };
 
     const updatedOrders = [newOrder, ...orders];
@@ -40,10 +46,12 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
     toast.success("Pesanan berhasil dibuat!");
 
-    setTimeout(() => {
+    const timeoutId = setTimeout(() => {
       updateOrderStatus(newOrder.id, "success");
       toast.success("Pesanan berhasil diproses!");
     }, 5000);
+
+    return () => clearTimeout(timeoutId);
   };
 
   const updateOrderStatus = (orderId: string, status: Order["status"]) => {

@@ -100,13 +100,16 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("id");
+  const [language, setLanguageState] = useState<Language>(() => {
+    if (typeof window === 'undefined') {
+      return "id";
+    }
+    const savedLanguage = localStorage.getItem("language") as Language;
+    return savedLanguage || "id";
+  });
 
   useEffect(() => {
-    const savedLanguage = localStorage.getItem("language") as Language;
-    if (savedLanguage) {
-      setLanguageState(savedLanguage);
-    }
+    // Hydration complete
   }, []);
 
   const setLanguage = (lang: Language) => {

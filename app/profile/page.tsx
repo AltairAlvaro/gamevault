@@ -6,32 +6,42 @@ import { useAuth } from '@/contexts/AuthContext';
 import { User as UserIcon, Mail, Phone, Calendar, Edit2, Save, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 
+interface StoredUser {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string;
+}
+
 export default function ProfilePage() {
   const { user, logout } = useAuth();
   const router = useRouter();
   const [isEditing, setIsEditing] = useState(false);
 
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
+  const [formData, setFormData] = useState(() => {
+    if (!user) {
+      return {
+        name: '',
+        email: '',
+        phone: '',
+      };
+    }
+
+    // Load user data including phone from localStorage
+    const storedUsers: StoredUser[] = JSON.parse(localStorage.getItem('users') || '[]');
+    const currentUser = storedUsers.find((u) => u.id === user.id);
+
+    return {
+      name: user.name,
+      email: user.email,
+      phone: currentUser?.phone || '',
+    };
   });
 
   useEffect(() => {
     if (!user) {
       router.push('/auth');
-      return;
     }
-
-    // Load user data including phone from localStorage
-    const storedUsers = JSON.parse(localStorage.getItem('users') || '[]');
-    const currentUser = storedUsers.find((u: any) => u.id === user.id);
-
-    setFormData({
-      name: user.name,
-      email: user.email,
-      phone: currentUser?.phone || '',
-    });
   }, [user, router]);
 
   if (!user) {
@@ -41,8 +51,8 @@ export default function ProfilePage() {
   const handleSave = () => {
     try {
       // Update users array
-      const storedUsers = JSON.parse(localStorage.getItem('users') || '[]');
-      const updatedUsers = storedUsers.map((u: any) =>
+      const storedUsers: StoredUser[] = JSON.parse(localStorage.getItem('users') || '[]');
+      const updatedUsers = storedUsers.map((u) =>
         u.id === user.id
           ? { ...u, name: formData.name, email: formData.email, phone: formData.phone }
           : u
@@ -61,7 +71,7 @@ export default function ProfilePage() {
       setTimeout(() => {
         window.location.reload();
       }, 1000);
-    } catch (error) {
+    } catch {
       toast.error('Gagal mengupdate profile');
     }
   };
