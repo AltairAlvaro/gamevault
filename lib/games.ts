@@ -35,6 +35,7 @@ export const games: Game[] = [
     detailImage: "/mlbb-spongebob-collab-skins-now-revealed-v0-nuuqfa2w7l2g1.webp",
     description: "Game MOBA 5v5 yang populer di Indonesia",
     publisher: "Moonton",
+    requiresServerId: true,
   },
 
   // FREE FIRE

@@ -13,6 +13,7 @@ export interface Game {
   detailImage?: string;
   description: string;
   publisher: string;
+  requiresServerId?: boolean; // true for games needing zone/server ID (e.g. Mobile Legends)
 }
 
 export interface GameItem {
