@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { href: "/?cat=top-up", label: "Top Up Games" },
   { href: "/?cat=pulsa", label: "Pulsa & Dana" },
   { href: "/?cat=voucher", label: "Voucher" },
+  { href: "/orders", label: "Cek Transaksi" },
 ];
 
 export default function Navbar() {
@@ -203,7 +204,7 @@ export default function Navbar() {
                 <Button variant="ghost" size="sm" onClick={() => router.push("/auth")}>
                   Masuk
                 </Button>
-                <Button variant="primary" size="sm" onClick={() => router.push("/auth")}>
+                <Button variant="primary" size="sm" onClick={() => router.push("/auth?mode=register")}>
                   Daftar
                 </Button>
               </div>
@@ -247,7 +248,7 @@ export default function Navbar() {
                   <Button variant="ghost" size="sm" className="flex-1" onClick={() => { router.push("/auth"); setMobileOpen(false); }}>
                     Masuk
                   </Button>
-                  <Button variant="primary" size="sm" className="flex-1" onClick={() => { router.push("/auth"); setMobileOpen(false); }}>
+                  <Button variant="primary" size="sm" className="flex-1" onClick={() => { router.push("/auth?mode=register"); setMobileOpen(false); }}>
                     Daftar
                   </Button>
                 </div>

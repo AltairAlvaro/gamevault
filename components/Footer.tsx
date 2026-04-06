@@ -2,23 +2,21 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Instagram, Youtube, Mail, MessageCircle } from "lucide-react";
+import { Instagram, Mail, MessageCircle } from "lucide-react";
+
+// TikTok icon (lucide doesn't have TikTok, use custom SVG)
+function TikTokIcon({ size = 20 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.84 4.84 0 0 1-1.01-.06z" />
+    </svg>
+  );
+}
 
 export default function Footer() {
   return (
     <footer className="relative mt-16">
-      {/* Games Scrolling Banner */}
-      <div className="bg-gray-900 py-8 overflow-hidden">
-        <div className="flex items-center gap-4 animate-scroll whitespace-nowrap">
-          {/* Placeholder untuk scrolling game images */}
-          <div className="flex gap-4">
-            {[].map((i) => (
-              <div key={i} className="w-32 h-20 bg-gray-800 rounded-lg flex-shrink-0"></div>
-            ))}
-          </div>
-        </div>
-      </div>
-
+      {/* ==================== FOOTER SECTION ==================== */}
       {/* Footer Main Section with Background */}
       <div className="relative">
         {/* Background Image */}
@@ -31,39 +29,54 @@ export default function Footer() {
           {/* Logo Section */}
           <div className="text-center py-16">
             <div className="flex flex-col items-center gap-4">
-              <Image src="/Logo_GameVault-removebg-preview (1).png" alt="Game Vault Logo" width={60} height={60} className="object-contain" />
-              <h2 className="text-white text-5xl font-bold tracking-wide">Game Vault</h2>
+              <Image src="/logo zeno.jpeg" alt="zenostore.id Logo" width={60} height={60} className="rounded-xl object-contain" />
+              <h2 className="text-white text-5xl font-bold tracking-wide">
+                zeno<span className="text-blue-400">store.id</span>
+              </h2>
             </div>
           </div>
 
           {/* Main Footer Content */}
-          <div className="bg-gray-900/95 border-t border-gray-800">
+          <div className="bg-zinc-900/95 border-t border-zinc-800">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
               <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
                 {/* About Section */}
                 <div className="lg:col-span-1">
                   <div className="flex items-center gap-2 mb-4">
-                    <Image src="/Logo_GameVault-removebg-preview (1).png" alt="Game Vault" width={35} height={35} className="object-contain" />
-                    <span className="text-white text-lg font-bold">Game Vault</span>
+                    <Image src="/logo zeno.jpeg" alt="zenostore.id" width={35} height={35} className="rounded-lg object-contain" />
+                    <span className="text-white text-lg font-bold">
+                      zeno<span className="text-blue-400">store.id</span>
+                    </span>
                   </div>
-                  <p className="text-gray-400 text-sm leading-relaxed mb-6">
-                    Game Vault adalah tempat top up games yang aman, murah dan terpercaya. Proses cepat 1-3 Detik. Open 24 jam. Payment terlengkap. Jika ada kendala silahkan klik logo CS pada kanan bawah di website ini.
+                  <p className="text-zinc-400 text-sm leading-relaxed mb-6">
+                    zenostore.id adalah tempat top up games yang aman, murah dan terpercaya. Proses cepat 1-3 Detik. Open 24 jam. Payment terlengkap. Jika ada kendala silahkan klik logo CS pada kanan bawah di website ini.
                   </p>
 
                   {/* Social Media Icons */}
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-3">
                     <a
-                      href="https://instagram.com"
+                      href="https://instagram.com/zenostore.id"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-500 rounded-lg flex items-center justify-center hover:scale-110 transition-transform"
+                      aria-label="Instagram zenostore.id"
                     >
                       <Instagram size={20} className="text-white" />
                     </a>
-                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-red-600 rounded-lg flex items-center justify-center hover:scale-110 transition-transform">
-                      <Youtube size={20} className="text-white" />
+                    <a
+                      href="https://tiktok.com/@zenostore.id"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 bg-zinc-800 border border-zinc-700 rounded-lg flex items-center justify-center hover:scale-110 hover:border-zinc-500 transition-all"
+                      aria-label="TikTok zenostore.id"
+                    >
+                      <TikTokIcon size={18} />
                     </a>
-                    <a href="mailto:support@gamevault.com" className="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center hover:scale-110 transition-transform">
+                    <a
+                      href="mailto:support@zenostore.id"
+                      className="w-10 h-10 bg-zinc-700 rounded-lg flex items-center justify-center hover:scale-110 transition-transform"
+                      aria-label="Email zenostore.id"
+                    >
                       <Mail size={20} className="text-white" />
                     </a>
                   </div>
@@ -73,26 +86,10 @@ export default function Footer() {
                 <div>
                   <h3 className="text-white font-bold text-lg mb-4">Peta Situs</h3>
                   <ul className="space-y-3">
-                    <li>
-                      <Link href="/" className="text-gray-400 hover:text-white transition-colors text-sm">
-                        Beranda
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/orders" className="text-gray-400 hover:text-white transition-colors text-sm">
-                        Cek Transaksi
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="#contact" className="text-gray-400 hover:text-white transition-colors text-sm">
-                        Hubungi Kami
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="#reviews" className="text-gray-400 hover:text-white transition-colors text-sm">
-                        Ulasan
-                      </Link>
-                    </li>
+                    <li><Link href="/" className="text-zinc-400 hover:text-white transition-colors text-sm">Beranda</Link></li>
+                    <li><Link href="/orders" className="text-zinc-400 hover:text-white transition-colors text-sm">Cek Transaksi</Link></li>
+                    <li><Link href="#contact" className="text-zinc-400 hover:text-white transition-colors text-sm">Hubungi Kami</Link></li>
+                    <li><Link href="#reviews" className="text-zinc-400 hover:text-white transition-colors text-sm">Ulasan</Link></li>
                   </ul>
                 </div>
 
@@ -100,21 +97,10 @@ export default function Footer() {
                 <div>
                   <h3 className="text-white font-bold text-lg mb-4">Dukungan</h3>
                   <ul className="space-y-3">
-                    <li>
-                      <a href="https://wa.me/6289532981872" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
-                        Whatsapp
-                      </a>
-                    </li>
-                    <li>
-                      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors text-sm">
-                        Instagram
-                      </a>
-                    </li>
-                    <li>
-                      <a href="mailto:support@gamevault.com" className="text-gray-400 hover:text-white transition-colors text-sm">
-                        Email
-                      </a>
-                    </li>
+                    <li><a href="https://wa.me/6289532981872" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-white transition-colors text-sm">Whatsapp</a></li>
+                    <li><a href="https://instagram.com/zenostore.id" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-white transition-colors text-sm">Instagram</a></li>
+                    <li><a href="https://tiktok.com/@zenostore.id" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-white transition-colors text-sm">TikTok</a></li>
+                    <li><a href="mailto:support@zenostore.id" className="text-zinc-400 hover:text-white transition-colors text-sm">Email</a></li>
                   </ul>
                 </div>
 
@@ -122,23 +108,15 @@ export default function Footer() {
                 <div>
                   <h3 className="text-white font-bold text-lg mb-4">Legalitas</h3>
                   <ul className="space-y-3">
-                    <li>
-                      <Link href="#privacy" className="text-gray-400 hover:text-white transition-colors text-sm">
-                        Kebijakan Pribadi
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="#terms" className="text-gray-400 hover:text-white transition-colors text-sm">
-                        Syarat & Ketentuan
-                      </Link>
-                    </li>
+                    <li><Link href="#privacy" className="text-zinc-400 hover:text-white transition-colors text-sm">Kebijakan Pribadi</Link></li>
+                    <li><Link href="#terms" className="text-zinc-400 hover:text-white transition-colors text-sm">Syarat & Ketentuan</Link></li>
                   </ul>
                 </div>
               </div>
 
               {/* Copyright */}
-              <div className="mt-12 pt-8 border-t border-gray-800 text-center">
-                <p className="text-gray-500 text-sm">&copy; {new Date().getFullYear()} Game Vault. All rights reserved.</p>
+              <div className="mt-12 pt-8 border-t border-zinc-800 text-center">
+                <p className="text-zinc-500 text-sm">&copy; {new Date().getFullYear()} zenostore.id. All rights reserved.</p>
               </div>
             </div>
           </div>
@@ -150,7 +128,7 @@ export default function Footer() {
         href="https://wa.me/6289532981872"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-8 right-8 bg-gradient-to-br from-purple-600 to-pink-600 text-white px-6 py-3 rounded-full shadow-lg hover:scale-110 transition-transform flex items-center gap-2 z-50"
+        className="fixed bottom-8 right-8 bg-blue-500 hover:bg-blue-400 text-white px-6 py-3 rounded-full shadow-lg hover:scale-110 transition-all flex items-center gap-2 z-50"
       >
         <MessageCircle size={20} />
         <span className="font-semibold">CHAT CS</span>
