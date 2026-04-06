@@ -161,7 +161,7 @@ export default function OrdersPage() {
                     <p className="text-xl font-bold text-purple-600">
                       Rp {order.price.toLocaleString('id-ID')}
                     </p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-gray-500" suppressHydrationWarning>
                       {new Date(order.createdAt).toLocaleString('id-ID', {
                         dateStyle: 'medium',
                         timeStyle: 'short'

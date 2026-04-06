@@ -116,7 +116,7 @@ export default function Footer() {
 
               {/* Copyright */}
               <div className="mt-12 pt-8 border-t border-zinc-800 text-center">
-                <p className="text-zinc-500 text-sm">&copy; {new Date().getFullYear()} zenostore.id. All rights reserved.</p>
+                <p className="text-zinc-500 text-sm" suppressHydrationWarning>&copy; {new Date().getFullYear()} zenostore.id. All rights reserved.</p>
               </div>
             </div>
           </div>

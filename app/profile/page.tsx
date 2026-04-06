@@ -18,25 +18,27 @@ export default function ProfilePage() {
   const router = useRouter();
   const [isEditing, setIsEditing] = useState(false);
 
-  const [formData, setFormData] = useState(() => {
-    if (!user) {
-      return {
-        name: '',
-        email: '',
-        phone: '',
-      };
-    }
-
-    // Load user data including phone from localStorage
-    const storedUsers: StoredUser[] = JSON.parse(localStorage.getItem('users') || '[]');
-    const currentUser = storedUsers.find((u) => u.id === user.id);
-
-    return {
-      name: user.name,
-      email: user.email,
-      phone: currentUser?.phone || '',
-    };
+  const [formData, setFormData] = useState({
+    name: user?.name ?? '',
+    email: user?.email ?? '',
+    phone: '',
   });
+
+  // Hydration-safe: read phone from localStorage only after mount on the client
+  useEffect(() => {
+    if (!user) return;
+    try {
+      const storedUsers: StoredUser[] = JSON.parse(localStorage.getItem('users') || '[]');
+      const currentUser = storedUsers.find((u) => u.id === user.id);
+      setFormData({
+        name: user.name,
+        email: user.email,
+        phone: currentUser?.phone || '',
+      });
+    } catch {
+      // ignore parse errors
+    }
+  }, [user]);
 
   useEffect(() => {
     if (!user) {
@@ -201,6 +203,7 @@ export default function ProfilePage() {
                     day: 'numeric',
                   })}
                   disabled
+                  suppressHydrationWarning
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-50 cursor-not-allowed"
                 />
               </div>

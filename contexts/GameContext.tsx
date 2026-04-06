@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { Order, GameContextType } from "@/types";
 import { games, featuredGames } from "@/lib/games";
 import { gameItems } from "@/lib/gameItems";
@@ -9,13 +9,19 @@ import toast from "react-hot-toast";
 const GameContext = createContext<GameContextType | undefined>(undefined);
 
 export function GameProvider({ children }: { children: ReactNode }) {
-  const [orders, setOrders] = useState<Order[]>(() => {
-    if (typeof window === 'undefined') {
-      return [];
+  const [orders, setOrders] = useState<Order[]>([]);
+
+  // Hydration-safe: read localStorage only after mount on the client
+  useEffect(() => {
+    try {
+      const storedOrders = localStorage.getItem("orders");
+      if (storedOrders) {
+        setOrders(JSON.parse(storedOrders));
+      }
+    } catch {
+      // ignore parse errors
     }
-    const storedOrders = localStorage.getItem("orders");
-    return storedOrders ? JSON.parse(storedOrders) : [];
-  });
+  }, []);
 
   const getGameById = (id: string) => {
     return games.find((game) => game.id === id);
