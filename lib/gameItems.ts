@@ -2384,6 +2384,102 @@ export const gameItems: Record<string, GameItem[]> = {
       description: "Elite Package",
     },
   ],
+
+  // =========================================================================
+  // PULSA TELKOMSEL
+  // =========================================================================
+  "telkomsel": [
+    { id: "tsel-5k", gameId: "telkomsel", name: "Pulsa 5.000", price: 6500, stock: 100, description: "Pulsa Telkomsel 5rb" },
+    { id: "tsel-10k", gameId: "telkomsel", name: "Pulsa 10.000", price: 11500, stock: 100, description: "Pulsa Telkomsel 10rb" },
+    { id: "tsel-20k", gameId: "telkomsel", name: "Pulsa 20.000", price: 21500, stock: 100, description: "Pulsa Telkomsel 20rb" },
+    { id: "tsel-25k", gameId: "telkomsel", name: "Pulsa 25.000", price: 26500, stock: 100, description: "Pulsa Telkomsel 25rb" },
+    { id: "tsel-50k", gameId: "telkomsel", name: "Pulsa 50.000", price: 51999, stock: 100, description: "Pulsa Telkomsel 50rb" },
+    { id: "tsel-100k", gameId: "telkomsel", name: "Pulsa 100.000", price: 101999, stock: 100, description: "Pulsa Telkomsel 100rb" },
+  ],
+
+  // =========================================================================
+  // PULSA XL / AXIS
+  // =========================================================================
+  "xl-axis": [
+    { id: "xl-5k", gameId: "xl-axis", name: "Pulsa 5.000", price: 6200, stock: 100, description: "Pulsa XL/Axis 5rb" },
+    { id: "xl-10k", gameId: "xl-axis", name: "Pulsa 10.000", price: 11200, stock: 100, description: "Pulsa XL/Axis 10rb" },
+    { id: "xl-20k", gameId: "xl-axis", name: "Pulsa 20.000", price: 21200, stock: 100, description: "Pulsa XL/Axis 20rb" },
+    { id: "xl-50k", gameId: "xl-axis", name: "Pulsa 50.000", price: 51499, stock: 100, description: "Pulsa XL/Axis 50rb" },
+    { id: "xl-100k", gameId: "xl-axis", name: "Pulsa 100.000", price: 101499, stock: 100, description: "Pulsa XL/Axis 100rb" },
+  ],
+
+  // =========================================================================
+  // PULSA INDOSAT
+  // =========================================================================
+  "indosat": [
+    { id: "isat-5k", gameId: "indosat", name: "Pulsa 5.000", price: 6200, stock: 100, description: "Pulsa Indosat 5rb" },
+    { id: "isat-10k", gameId: "indosat", name: "Pulsa 10.000", price: 11200, stock: 100, description: "Pulsa Indosat 10rb" },
+    { id: "isat-20k", gameId: "indosat", name: "Pulsa 20.000", price: 21200, stock: 100, description: "Pulsa Indosat 20rb" },
+    { id: "isat-50k", gameId: "indosat", name: "Pulsa 50.000", price: 51499, stock: 100, description: "Pulsa Indosat 50rb" },
+    { id: "isat-100k", gameId: "indosat", name: "Pulsa 100.000", price: 101499, stock: 100, description: "Pulsa Indosat 100rb" },
+  ],
+
+  // =========================================================================
+  // PULSA TRI
+  // =========================================================================
+  "tri": [
+    { id: "tri-5k", gameId: "tri", name: "Pulsa 5.000", price: 6000, stock: 100, description: "Pulsa Tri 5rb" },
+    { id: "tri-10k", gameId: "tri", name: "Pulsa 10.000", price: 11000, stock: 100, description: "Pulsa Tri 10rb" },
+    { id: "tri-20k", gameId: "tri", name: "Pulsa 20.000", price: 20999, stock: 100, description: "Pulsa Tri 20rb" },
+    { id: "tri-50k", gameId: "tri", name: "Pulsa 50.000", price: 50999, stock: 100, description: "Pulsa Tri 50rb" },
+    { id: "tri-100k", gameId: "tri", name: "Pulsa 100.000", price: 100999, stock: 100, description: "Pulsa Tri 100rb" },
+  ],
+
+  // =========================================================================
+  // PULSA SMARTFREN
+  // =========================================================================
+  "smartfren": [
+    { id: "sf-5k", gameId: "smartfren", name: "Pulsa 5.000", price: 6000, stock: 100, description: "Pulsa Smartfren 5rb" },
+    { id: "sf-10k", gameId: "smartfren", name: "Pulsa 10.000", price: 10999, stock: 100, description: "Pulsa Smartfren 10rb" },
+    { id: "sf-20k", gameId: "smartfren", name: "Pulsa 20.000", price: 20999, stock: 100, description: "Pulsa Smartfren 20rb" },
+    { id: "sf-50k", gameId: "smartfren", name: "Pulsa 50.000", price: 50999, stock: 100, description: "Pulsa Smartfren 50rb" },
+    { id: "sf-100k", gameId: "smartfren", name: "Pulsa 100.000", price: 100999, stock: 100, description: "Pulsa Smartfren 100rb" },
+  ],
+
+  // =========================================================================
+  // STEAM WALLET
+  // =========================================================================
+  "steam-wallet": [
+    { id: "steam-50k", gameId: "steam-wallet", name: "Steam Wallet 50.000", price: 54999, stock: 100, description: "Steam Wallet IDR 50K" },
+    { id: "steam-100k", gameId: "steam-wallet", name: "Steam Wallet 100.000", price: 104999, stock: 100, description: "Steam Wallet IDR 100K" },
+    { id: "steam-150k", gameId: "steam-wallet", name: "Steam Wallet 150.000", price: 154999, stock: 100, description: "Steam Wallet IDR 150K" },
+    { id: "steam-200k", gameId: "steam-wallet", name: "Steam Wallet 200.000", price: 204999, stock: 100, description: "Steam Wallet IDR 200K" },
+    { id: "steam-500k", gameId: "steam-wallet", name: "Steam Wallet 500.000", price: 514999, stock: 100, description: "Steam Wallet IDR 500K" },
+  ],
+
+  // =========================================================================
+  // GOOGLE PLAY
+  // =========================================================================
+  "google-play": [
+    { id: "gplay-25k", gameId: "google-play", name: "Google Play 25.000", price: 27499, stock: 100, description: "Google Play IDR 25K" },
+    { id: "gplay-50k", gameId: "google-play", name: "Google Play 50.000", price: 52499, stock: 100, description: "Google Play IDR 50K" },
+    { id: "gplay-100k", gameId: "google-play", name: "Google Play 100.000", price: 102499, stock: 100, description: "Google Play IDR 100K" },
+    { id: "gplay-200k", gameId: "google-play", name: "Google Play 200.000", price: 202499, stock: 100, description: "Google Play IDR 200K" },
+  ],
+
+  // =========================================================================
+  // HAGO
+  // =========================================================================
+  "hago": [
+    { id: "hago-15k", gameId: "hago", name: "300 Koin Hago", price: 15999, stock: 100, description: "300 Koin Hago" },
+    { id: "hago-30k", gameId: "hago", name: "600 Koin Hago", price: 30999, stock: 100, description: "600 Koin Hago" },
+    { id: "hago-50k", gameId: "hago", name: "1100 Koin Hago", price: 50999, stock: 100, description: "1100 Koin Hago" },
+    { id: "hago-100k", gameId: "hago", name: "2500 Koin Hago", price: 100999, stock: 100, description: "2500 Koin Hago" },
+  ],
+
+  // =========================================================================
+  // HIYA
+  // =========================================================================
+  "hiya": [
+    { id: "hiya-20k", gameId: "hiya", name: "100 Coin Hiya", price: 20999, stock: 100, description: "100 Coin Hiya" },
+    { id: "hiya-50k", gameId: "hiya", name: "300 Coin Hiya", price: 50999, stock: 100, description: "300 Coin Hiya" },
+    { id: "hiya-100k", gameId: "hiya", name: "700 Coin Hiya", price: 100999, stock: 100, description: "700 Coin Hiya" },
+  ],
 };
 
 // ============================================================================

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Flame, Zap, Shield } from "lucide-react";
@@ -17,6 +17,20 @@ const BANNERS = [
     title: "DISKON ROBLOX SETIAP HARI",
     subtitle: "Gunakan kode: PROMOROBLOX",
     badge: "DISKON 3K",
+  },
+  {
+    id: 2,
+    image: "/roblox2.jpg",
+    title: "MOBILE LEGENDS DIAMOND MURAH",
+    subtitle: "Proses instan, bayar mudah",
+    badge: "TERLARIS",
+  },
+  {
+    id: 3,
+    image: "/FF.jpeg",
+    title: "FREE FIRE DIAMOND HEMAT",
+    subtitle: "Harga terbaik setiap hari",
+    badge: "HOT DEAL",
   },
 ];
 
@@ -40,6 +54,14 @@ export function HomepageClient({ games }: HomepageClientProps) {
   const [currentBanner, setCurrentBanner] = useState(0);
   const [activeCategory, setActiveCategory] = useState("Semua");
   const [showAll, setShowAll] = useState(false);
+
+  // Auto-slide banner
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentBanner((prev) => (prev + 1) % BANNERS.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
 
   const categoryFilteredGames =
     activeCategory === "Semua" || activeCategory === "Top Up Games"
@@ -143,6 +165,21 @@ export function HomepageClient({ games }: HomepageClientProps) {
                 </button>
               </>
             )}
+            {/* Dot indicators */}
+            {BANNERS.length > 1 && (
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+                {BANNERS.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setCurrentBanner(i)}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      i === currentBanner ? "w-6 bg-blue-500" : "w-1.5 bg-white/40"
+                    }`}
+                    aria-label={`Banner ${i + 1}`}
+                  />
+                ))}
+              </div>
+            )}
           </motion.div>
         </div>
       </section>
@@ -165,6 +202,14 @@ export function HomepageClient({ games }: HomepageClientProps) {
 
       {/* Game Grid */}
       <section id="game-grid" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        {/* Section heading */}
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-xl font-bold text-zinc-50 tracking-tight">
+            {activeCategory === "Semua" ? "Semua Produk" : activeCategory}
+          </h2>
+          <span className="text-xs text-zinc-500 font-mono">{categoryFilteredGames.length} produk</span>
+        </div>
+
         {/* Category Tabs */}
         <div className="flex items-center gap-1 mb-8 overflow-x-auto scrollbar-hide">
           {CATEGORIES.map((cat) => (

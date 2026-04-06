@@ -775,6 +775,77 @@ export const games: Game[] = [
     description: "Legendary MMORPG mobile version",
     publisher: "NCSOFT",
   },
+
+  // =========================================================================
+  // PULSA & DANA
+  // =========================================================================
+  {
+    id: "telkomsel",
+    name: "Telkomsel",
+    category: "Pulsa & Dana",
+    image: "/telkomsel-logo.png",
+    detailImage: "/telkomsel-logo.png",
+    description: "Isi ulang pulsa Telkomsel",
+    publisher: "Telkomsel",
+  },
+  {
+    id: "xl-axis",
+    name: "XL / Axis",
+    category: "Pulsa & Dana",
+    image: "/xl 1.png",
+    detailImage: "/xl 1.png",
+    description: "Isi ulang pulsa XL dan Axis",
+    publisher: "XL Axiata",
+  },
+  {
+    id: "indosat",
+    name: "Indosat Ooredoo",
+    category: "Pulsa & Dana",
+    image: "/indosat-logo.png",
+    detailImage: "/indosat-logo.png",
+    description: "Isi ulang pulsa Indosat",
+    publisher: "Indosat Ooredoo",
+  },
+  {
+    id: "tri",
+    name: "Tri (3)",
+    category: "Pulsa & Dana",
+    image: "/tri 1.jpg",
+    detailImage: "/tri 1.jpg",
+    description: "Isi ulang pulsa Tri",
+    publisher: "Tri Indonesia",
+  },
+  {
+    id: "smartfren",
+    name: "Smartfren",
+    category: "Pulsa & Dana",
+    image: "/smartfren 1.jpg",
+    detailImage: "/smartfren 1.jpg",
+    description: "Isi ulang pulsa Smartfren",
+    publisher: "Smartfren",
+  },
+
+  // =========================================================================
+  // VOUCHER
+  // =========================================================================
+  {
+    id: "steam-wallet",
+    name: "Steam Wallet",
+    category: "Voucher",
+    image: "/steam wallet 1.jpg",
+    detailImage: "/DELTA FORCE STEAM 1.jpeg",
+    description: "Voucher Steam Wallet Indonesia",
+    publisher: "Valve",
+  },
+  {
+    id: "google-play",
+    name: "Google Play",
+    category: "Voucher",
+    image: "/google play 1.jpg",
+    detailImage: "/google play 1.jpg",
+    description: "Voucher Google Play Store",
+    publisher: "Google",
+  },
 ];
 
 // ============================================================================
