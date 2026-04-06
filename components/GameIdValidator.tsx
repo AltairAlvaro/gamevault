@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CheckCircle } from "lucide-react";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
-import { validateGameId } from "@/lib/validators/gameId";
+import { validateGameId, getGameConfig } from "@/lib/validators/gameId";
 
 interface GameIdValidatorProps {
   gameSlug: string;
@@ -13,11 +13,33 @@ interface GameIdValidatorProps {
 }
 
 export function GameIdValidator({ gameSlug, requiresServerId, onValidated }: GameIdValidatorProps) {
+  const config = getGameConfig(gameSlug);
   const [gameId, setGameId] = useState("");
   const [serverId, setServerId] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [validatedUser, setValidatedUser] = useState<string | null>(null);
+
+  // For "none" mode (pulsa/voucher), no validation needed - auto-validate on mount
+  const isNoValidation = config.mode === "none";
+  const showServerIdField = config.requiresServerId && config.mode === "numeric";
+
+  // For pulsa/voucher, skip validation entirely
+  if (isNoValidation) {
+    // Auto-call onValidated once
+    if (!validatedUser) {
+      setTimeout(() => {
+        setValidatedUser("—");
+        onValidated("—", "—", null);
+      }, 0);
+    }
+    return (
+      <div className="flex items-center gap-2 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2">
+        <CheckCircle size={16} className="text-blue-400 shrink-0" />
+        <span className="text-sm text-blue-300 font-medium">Tidak perlu verifikasi ID</span>
+      </div>
+    );
+  }
 
   const handleValidate = async () => {
     setError("");
@@ -26,7 +48,7 @@ export function GameIdValidator({ gameSlug, requiresServerId, onValidated }: Gam
 
     const result = await validateGameId(
       gameId,
-      requiresServerId ? serverId : null,
+      showServerIdField ? serverId : null,
       gameSlug
     );
 
@@ -34,7 +56,7 @@ export function GameIdValidator({ gameSlug, requiresServerId, onValidated }: Gam
 
     if (result.valid && result.username) {
       setValidatedUser(result.username);
-      onValidated(result.username, gameId, requiresServerId ? serverId : null);
+      onValidated(result.username, gameId, showServerIdField ? serverId : null);
     } else {
       setError(result.error ?? "Validasi gagal, coba lagi");
     }
@@ -44,19 +66,19 @@ export function GameIdValidator({ gameSlug, requiresServerId, onValidated }: Gam
     <div className="space-y-3">
       <Input
         id="game-id"
-        label="Game ID"
-        placeholder="Masukkan User ID kamu"
+        label={config.idLabel ?? "Game ID"}
+        placeholder={config.idPlaceholder ?? "Masukkan ID kamu"}
         value={gameId}
         onChange={(e) => { setGameId(e.target.value); setError(""); setValidatedUser(null); }}
-        error={error && !requiresServerId ? error : undefined}
-        success={validatedUser ? `Username: ${validatedUser}` : undefined}
-        inputMode="numeric"
+        error={error && !showServerIdField ? error : undefined}
+        success={validatedUser ? `Akun: ${validatedUser}` : undefined}
+        inputMode={config.mode === "numeric" ? "numeric" : "text"}
       />
-      {requiresServerId && (
+      {showServerIdField && (
         <Input
           id="server-id"
-          label="Server ID / Zone"
-          placeholder="Masukkan Server ID"
+          label={config.serverIdLabel ?? "Server ID / Zone"}
+          placeholder={config.serverIdPlaceholder ?? "Masukkan Server ID"}
           value={serverId}
           onChange={(e) => { setServerId(e.target.value); setError(""); setValidatedUser(null); }}
           error={error ? error : undefined}
@@ -77,8 +99,13 @@ export function GameIdValidator({ gameSlug, requiresServerId, onValidated }: Gam
         disabled={!gameId.trim()}
         className="w-full"
       >
-        Cek Username
+        Cek Username / ID
       </Button>
+      {config.mode === "username-tag" && (
+        <p className="text-xs text-zinc-500">
+          Format: NamaAkun#TAG — contoh: PlayerName#1234
+        </p>
+      )}
     </div>
   );
 }
